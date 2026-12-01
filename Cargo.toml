@@ -146,6 +146,7 @@ wgpu-external-frame = { git = "https://github.com/water-rs/wgpu-external-frame",
 # Migrated framework crates on water-rs/waterui's `main`; one source
 # serves every monorepo crate so the graph holds one copy of each.
 waterui = { git = "https://github.com/water-rs/waterui", branch = "core/extract-animation" }
+waterui-accessibility = { git = "https://github.com/water-rs/waterui", branch = "core/extract-animation" }
 waterui-assets = { git = "https://github.com/water-rs/waterui", branch = "core/extract-animation" }
 waterui-assets-core = { git = "https://github.com/water-rs/waterui", branch = "core/extract-animation" }
 waterui-assets-macros = { git = "https://github.com/water-rs/waterui", branch = "core/extract-animation" }
@@ -159,6 +160,7 @@ waterui-form = { git = "https://github.com/water-rs/waterui", branch = "core/ext
 waterui-graphics = { git = "https://github.com/water-rs/waterui", branch = "core/extract-animation" }
 waterui-icon = { git = "https://github.com/water-rs/waterui", branch = "core/extract-animation" }
 waterui-inspector-protocol = { git = "https://github.com/water-rs/waterui", branch = "core/extract-animation" }
+waterui-interaction = { git = "https://github.com/water-rs/waterui", branch = "core/extract-animation" }
 waterui-internal = { git = "https://github.com/water-rs/waterui", branch = "core/extract-animation" }
 waterui-layout = { git = "https://github.com/water-rs/waterui", branch = "core/extract-animation" }
 waterui-locale = { git = "https://github.com/water-rs/waterui", branch = "core/extract-animation" }
