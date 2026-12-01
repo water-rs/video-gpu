@@ -45,9 +45,10 @@ use waterkit_video::{
     parse_subtitles_from_path, read_embedded_subtitle_cues,
 };
 use waterui_accessibility::{AccessibilityLabel, AccessibilityRole};
+use waterui_animation::Angle;
 use waterui_controls::{button, slider::slider};
 use waterui_core::{
-    Angle, AnyView, Binding, Environment, Metadata, SignalExt as _, State, View, binding,
+    AnyView, Binding, Environment, Metadata, SignalExt as _, State, View, binding,
     env::With,
     id::SelfId,
     layout::{ProposalSize, Size, ViewDimensions},

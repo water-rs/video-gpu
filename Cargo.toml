@@ -36,6 +36,7 @@ futures-timer = "3"
 # satisfy a requirement its manifest does not carry.
 waterui-video = { version = "0.5.1" }
 waterui-accessibility = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-animation = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-interaction = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-core = { version = "0.5.1" }
 waterui-layout = { version = "0.5.1" }
@@ -145,6 +146,7 @@ wgpu-external-frame = { git = "https://github.com/water-rs/wgpu-external-frame",
 # Migrated framework crates on water-rs/waterui's `main`; one source
 # serves every monorepo crate so the graph holds one copy of each.
 waterui = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-accessibility = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-assets = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-assets-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-assets-macros = { git = "https://github.com/water-rs/waterui", branch = "main" }
@@ -158,6 +160,7 @@ waterui-form = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-graphics = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-icon = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-inspector-protocol = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-interaction = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-internal = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-layout = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-locale = { git = "https://github.com/water-rs/waterui", branch = "main" }
@@ -206,4 +209,4 @@ waterui-svg = { git = "https://github.com/water-rs/svg", branch = "main" }
 # `dev`, the source the framework's own patch table names.
 hydrolysis = { git = "https://github.com/water-rs/waterui", branch = "main" }
 hydrolysis-style = { git = "https://github.com/water-rs/waterui", branch = "main" }
-hydrolysis-m3 = { git = "https://github.com/water-rs/hydrolysis-m3", branch = "main" }
+hydrolysis-m3 = { git = "https://github.com/water-rs/hydrolysis-m3", branch = "sync/waterui-animation" }
