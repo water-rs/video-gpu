@@ -50,7 +50,7 @@ waterkit-audio = { version = "0.3", features = ["streaming"] }
 waterkit-fs = { version = "0.3" }
 futures = "0.3"
 executor-core = "0.7.1"
-nami = "0.13"
+nami = "0.14"
 num-traits = { version = "0.2", default-features = false }
 tracing = "0.1.44"
 uuid = "1.26.0"
@@ -93,9 +93,6 @@ ignored = ["shaderloom"]
 # there too (water-rs/waterui#1449).
 [patch.crates-io]
 waterui-video-gpu = { path = "." }
-nami = { git = "https://github.com/water-rs/nami", branch = "main" }
-nami-core = { git = "https://github.com/water-rs/nami", branch = "main" }
-nami-derive = { git = "https://github.com/water-rs/nami", branch = "main" }
 
 # suiteki 0.1.1 on crates.io implements nami-core 0.3's `Signal`; suiteki's
 # `dev` implements 0.5's (water-rs/suiteki#29), the source the framework's own
