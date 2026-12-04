@@ -8363,6 +8363,7 @@ dependencies = [
  "waterui",
  "waterui-accessibility",
  "waterui-animation",
+ "waterui-capture",
  "waterui-controls",
  "waterui-core",
  "waterui-graphics",

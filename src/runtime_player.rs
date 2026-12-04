@@ -46,9 +46,11 @@ use waterkit_video::{
 };
 use waterui_accessibility::{AccessibilityLabel, AccessibilityRole};
 use waterui_animation::Angle;
+use waterui_capture::ContentLedger;
+use waterui_capture::content_ledger::OwedContent;
 use waterui_controls::{button, slider::slider};
 use waterui_core::{
-    AnyView, Binding, Environment, Metadata, SignalExt as _, State, View, binding,
+    AnyView, Binding, Environment, Metadata, Retain, SignalExt as _, State, View, binding,
     env::With,
     id::SelfId,
     layout::{ProposalSize, Size, ViewDimensions},
@@ -56,7 +58,7 @@ use waterui_core::{
 use waterui_graphics::gpu::interop::{
     ChromaSiting, ExternalFrame, FrameColor, Primaries, RgbAlpha, Transfer, YuvMatrix, YuvRange,
 };
-use waterui_graphics::gpu::{RetiredOutput, wgpu};
+use waterui_graphics::gpu::wgpu;
 use waterui_graphics::{
     Color, Context as GpuContentContext, ExternalFrameSource, ExternalFrameView,
     Frame as GpuContentFrame, FrameOutput, GpuContent, GpuView, RedrawHandle,
@@ -831,6 +833,8 @@ pub fn video(env: &Environment, config: NativeVideoConfig) -> AnyView {
         None,
         Some(subtitle.clone()),
     );
+    let initial_source = waterui_core::Signal::snapshot(&source).source;
+    let first_frame_ledger = FirstFrameLedger::new::<waterui_video::Video>(env, &initial_source);
     let surface = VideoSurface::new(VideoSurfaceConfig {
         controller,
         playback: playback_ui,
@@ -853,6 +857,7 @@ pub fn video(env: &Environment, config: NativeVideoConfig) -> AnyView {
         license_server: options.license_server.clone(),
         ui_updates,
         player: None,
+        first_frame_ledger,
     });
     AnyView::new(overlay(surface, subtitle_banner(&subtitle.text)).alignment(Alignment::Bottom))
 }
@@ -904,6 +909,9 @@ pub fn video_player(env: &Environment, config: NativeVideoPlayerConfig) -> AnyVi
         Some(player.clone()),
         Some(subtitle.clone()),
     );
+    let initial_source = waterui_core::Signal::snapshot(&source).source;
+    let first_frame_ledger =
+        FirstFrameLedger::new::<waterui_video::VideoPlayer>(env, &initial_source);
     video_player_chrome(
         VideoSurfaceConfig {
             controller,
@@ -927,6 +935,7 @@ pub fn video_player(env: &Environment, config: NativeVideoPlayerConfig) -> AnyVi
             license_server: options.license_server.clone(),
             ui_updates,
             player: Some(player.clone()),
+            first_frame_ledger,
         },
         &player,
         &subtitle,
@@ -1913,6 +1922,58 @@ fn spherical_interaction(view: impl View, projection: &VideoProjection) -> AnyVi
     ))
 }
 
+/// Why a video source failed to produce its first frame, as reported to a capture.
+#[derive(Debug)]
+struct VideoLoadError(String);
+
+impl fmt::Display for VideoLoadError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+impl std::error::Error for VideoLoadError {}
+
+/// Owes the current video source's first presented frame to a capture
+/// [`ContentLedger`], if the mount environment carries one.
+struct FirstFrameLedger {
+    env: Environment,
+    owe: fn(&Environment, String) -> Option<OwedContent>,
+    owed: Option<OwedContent>,
+}
+
+impl FirstFrameLedger {
+    fn new<V: 'static>(env: &Environment, initial_source: &Url) -> Self {
+        let owe: fn(&Environment, String) -> Option<OwedContent> =
+            |env, detail| ContentLedger::owe::<V>(env, detail);
+        let owed = owe(env, initial_source.as_str().to_owned());
+        Self {
+            env: env.clone(),
+            owe,
+            owed,
+        }
+    }
+
+    fn reset_for_source(&mut self, source: &Url) {
+        // Register the replacement entry before dropping the earlier one so
+        // the ledger's pending count never dips to zero mid-transition.
+        let replacement = (self.owe)(&self.env, source.as_str().to_owned());
+        self.owed = replacement;
+    }
+
+    fn fulfil(&mut self) {
+        if let Some(owed) = self.owed.take() {
+            owed.fulfil();
+        }
+    }
+
+    fn fail(&mut self, message: impl Into<String>) {
+        if let Some(owed) = self.owed.take() {
+            owed.fail(VideoLoadError(message.into()));
+        }
+    }
+}
+
 struct VideoSurface {
     renderer: Rc<RefCell<VideoRenderer>>,
     #[cfg(target_os = "android")]
@@ -1941,6 +2002,7 @@ struct VideoSurfaceConfig {
     license_server: waterkit_video::AnyLicenseServer,
     ui_updates: UiUpdatePort,
     player: Option<PlayerBindings>,
+    first_frame_ledger: FirstFrameLedger,
 }
 
 impl VideoSurface {
@@ -1991,16 +2053,19 @@ impl View for VideoSurface {
         let surface = if spherical || fill {
             let inbox = Arc::new(Mutex::new(WarpInbox::default()));
             self.renderer.borrow_mut().warp_inbox = Some(inbox.clone());
-            AnyView::new(GpuView::new(VideoWarpContent {
-                inbox,
-                pipeline: None,
-                sampler: None,
-                params: None,
-                bind_group_layout: None,
-                converter: None,
-                frame: None,
-                presented_serial: 0,
-            }))
+            AnyView::new(Metadata::new(
+                GpuView::new(VideoWarpContent {
+                    inbox,
+                    pipeline: None,
+                    sampler: None,
+                    params: None,
+                    bind_group_layout: None,
+                    converter: None,
+                    frame: None,
+                    presented_serial: 0,
+                }),
+                Retain::new(self.renderer),
+            ))
         } else {
             AnyView::new(ExternalFrameView::new(VideoExternalFrameSource {
                 renderer: self.renderer,
@@ -2351,6 +2416,7 @@ struct VideoRenderer {
     license_server: waterkit_video::AnyLicenseServer,
     ui_updates: UiUpdatePort,
     player: Option<PlayerBindings>,
+    first_frame_ledger: FirstFrameLedger,
     decode_worker: Option<DecoderWorker>,
     #[cfg(target_os = "android")]
     video_surface_receiver: AndroidVideoSurfaceReceiver,
@@ -2648,6 +2714,7 @@ impl VideoRenderer {
             license_server,
             ui_updates,
             player,
+            first_frame_ledger,
         } = config;
         assert!(
             !projection.is_spherical() || initial.item.drm.is_none(),
@@ -2693,6 +2760,7 @@ impl VideoRenderer {
             license_server,
             ui_updates,
             player,
+            first_frame_ledger,
             decode_worker: None,
             #[cfg(target_os = "android")]
             video_surface_receiver,
@@ -2807,6 +2875,7 @@ impl VideoRenderer {
     /// layer is built and again after a device rebuild.
     fn start_output(&mut self, output: FrameOutput) {
         self.presenter.start(output);
+        self.pump_wake_redraw.request_redraw();
     }
 
     /// Whether a presentation path exists: a live external-frame output, or
@@ -2819,12 +2888,16 @@ impl VideoRenderer {
     /// an external frame through the output's mailbox, or enter the warp
     /// content's mailbox when the view needs a transform the system layer
     /// cannot express (spherical projection, aspect-fill crop).
-    fn present_decoded_frame(&mut self, decoded: EngineDecodedVideoFrame) {
+    ///
+    /// Returns `Ok(true)` once the frame actually reached a live presentation
+    /// path, `Ok(false)` if the output retired before presentation, or `Err`
+    /// if the frame violated the external-frame contract.
+    fn present_decoded_frame(&mut self, decoded: EngineDecodedVideoFrame) -> Result<bool, String> {
         if self.warp_inbox.is_some() {
             self.queue_warp_frame(decoded);
-            return;
+            return Ok(true);
         }
-        self.presenter.present(decoded);
+        self.presenter.present(decoded)
     }
 
     /// Queues a decoded frame for the warp content. The frame crosses to the
@@ -2974,6 +3047,7 @@ impl VideoRenderer {
         self.source = item.source;
         self.delivery = item.delivery;
         self.drm = item.drm;
+        self.first_frame_ledger.reset_for_source(&self.source);
         self.sidecar_subtitle_tracks = item.subtitle_tracks;
         self.subtitle_tracks = self.sidecar_subtitle_tracks.clone();
         self.active_subtitle_track = None;
@@ -4239,6 +4313,7 @@ impl VideoRenderer {
     /// `VideoEvent::Error` stays the last event so the phase remains `Failed`.
     fn fail_playback(&mut self, message: String) {
         self.apply_buffering(false);
+        self.first_frame_ledger.fail(message.clone());
         self.emit_event(VideoEvent::Error { message });
     }
 
@@ -5196,8 +5271,11 @@ impl VideoRenderer {
         };
 
         let pts = decoded.timing().presentation_time();
-        self.present_decoded_frame(decoded);
-        self.commit_presented_video_frame(pts, should_play);
+        match self.present_decoded_frame(decoded) {
+            Ok(true) => self.commit_presented_video_frame(pts, should_play),
+            Ok(false) => {}
+            Err(message) => self.fail_playback(message),
+        }
     }
 
     #[cfg(target_os = "android")]
@@ -5237,6 +5315,7 @@ impl VideoRenderer {
             );
             self.playback_flags.first_frame_presented = true;
             self.observability.record_first_frame(now);
+            self.first_frame_ledger.fulfil();
         }
         self.set_playback_position(pts, should_play);
         self.sync_subtitle_text(now);
@@ -5462,13 +5541,13 @@ impl ExternalFramePresenter {
 
     /// Uploads a decoded frame's planes on the output device and publishes
     /// them to the engine as an external frame.
-    fn present(&mut self, decoded: EngineDecodedVideoFrame) {
+    fn present(&mut self, decoded: EngineDecodedVideoFrame) -> Result<bool, String> {
         let Some(output) = self.output.as_ref() else {
-            return;
+            return Ok(false);
         };
         if output.is_retired() {
             self.retire();
-            return;
+            return Ok(false);
         }
         let color = decoded.color_info();
         let device = output.device().clone();
@@ -5498,17 +5577,18 @@ impl ExternalFramePresenter {
         let frame = match frame {
             Ok(frame) => frame,
             Err(error) => {
-                tracing::error!("decoded frame does not meet the external-frame contract: {error}");
-                return;
+                let message =
+                    format!("decoded frame does not meet the external-frame contract: {error}");
+                tracing::error!("{message}");
+                return Err(message);
             }
         };
-        match output.present(frame) {
-            Ok(()) => {
-                self.last_presented = Some(gpu);
-            }
-            Err(RetiredOutput) => {
-                self.retire();
-            }
+        if output.present(frame).is_ok() {
+            self.last_presented = Some(gpu);
+            Ok(true)
+        } else {
+            self.retire();
+            Ok(false)
         }
     }
 }
@@ -6587,7 +6667,12 @@ mod tests {
             }
         }
         let decoded = decoded.expect("the clip must produce a mid-playback frame");
-        presenter.present(decoded);
+        assert!(
+            presenter
+                .present(decoded)
+                .expect("decoded frame must meet external-frame contract"),
+            "the decoded frame was presented to the output"
+        );
         assert!(
             presenter.last_presented().is_some(),
             "the decoded frame was presented to the output"
@@ -7222,5 +7307,146 @@ mod tests {
                 .abs()
                 <= f32::EPSILON
         );
+    }
+
+    fn poll_once<F: core::future::Future>(future: F) -> core::task::Poll<F::Output> {
+        let mut future = core::pin::pin!(future);
+        let mut cx = core::task::Context::from_waker(core::task::Waker::noop());
+        future.as_mut().poll(&mut cx)
+    }
+
+    #[test]
+    fn first_frame_ledger_records_nothing_outside_capture() {
+        use super::{Environment, FirstFrameLedger, Url};
+
+        let url: Url = "file:///tmp/outside.mp4".parse().expect("valid URL");
+        let ledger = FirstFrameLedger::new::<waterui_video::Video>(&Environment::new(), &url);
+        assert!(ledger.owed.is_none());
+    }
+
+    #[test]
+    fn first_frame_ledger_waits_for_first_frame_and_names_view_type() {
+        use super::{ContentLedger, Environment, FirstFrameLedger, Url};
+
+        let ledger = ContentLedger::new();
+        let env = Environment::new().extending(ledger.clone());
+        let video_url: Url = "file:///tmp/clip.mp4".parse().expect("valid URL");
+        let player_url: Url = "file:///tmp/player.mp4".parse().expect("valid URL");
+
+        let mut video_ledger = FirstFrameLedger::new::<waterui_video::Video>(&env, &video_url);
+        let mut player_ledger =
+            FirstFrameLedger::new::<waterui_video::VideoPlayer>(&env, &player_url);
+
+        let outstanding = ledger.outstanding();
+        assert_eq!(outstanding.len(), 2);
+        assert_eq!(outstanding[0].view(), "Video");
+        assert_eq!(outstanding[0].detail(), "file:///tmp/clip.mp4");
+        assert_eq!(outstanding[1].view(), "VideoPlayer");
+        assert_eq!(outstanding[1].detail(), "file:///tmp/player.mp4");
+        assert!(poll_once(ledger.settled()).is_pending());
+
+        video_ledger.fulfil();
+        assert_eq!(ledger.outstanding().len(), 1);
+        assert!(poll_once(ledger.settled()).is_pending());
+
+        player_ledger.fulfil();
+        assert!(matches!(
+            poll_once(ledger.settled()),
+            core::task::Poll::Ready(Ok(()))
+        ));
+    }
+
+    #[test]
+    fn first_frame_ledger_fails_naming_view_on_decode_error() {
+        use super::{ContentLedger, Environment, FirstFrameLedger, Url};
+        use waterui_capture::content_ledger::ContentError;
+
+        let ledger = ContentLedger::new();
+        let env = Environment::new().extending(ledger.clone());
+        let url: Url = "file:///tmp/missing.mp4".parse().expect("valid URL");
+        let mut first_frame = FirstFrameLedger::new::<waterui_video::VideoPlayer>(&env, &url);
+
+        first_frame.fail("decoder failed: file not found");
+        let result = poll_once(ledger.wait(
+            Duration::from_secs(1),
+            core::future::pending(),
+            || core::future::ready(()),
+        ));
+        let core::task::Poll::Ready(Err(ContentError::Failed(failure))) = result else {
+            panic!("a video decode failure must fail ContentLedger::wait: {result:?}");
+        };
+        assert_eq!(failure.view(), "VideoPlayer");
+        assert_eq!(failure.detail(), "file:///tmp/missing.mp4");
+        assert_eq!(
+            failure.get_source().to_string(),
+            "decoder failed: file not found"
+        );
+    }
+
+    #[test]
+    fn first_frame_ledger_fails_at_content_deadline_naming_view() {
+        use super::{ContentLedger, Environment, FirstFrameLedger, Url};
+        use waterui_capture::content_ledger::ContentError;
+
+        let ledger = ContentLedger::new();
+        let env = Environment::new().extending(ledger.clone());
+        let url: Url = "file:///tmp/stalled.mp4".parse().expect("valid URL");
+        let _first_frame = FirstFrameLedger::new::<waterui_video::Video>(&env, &url);
+
+        let result = poll_once(ledger.wait(
+            Duration::from_millis(50),
+            core::future::ready(()),
+            || core::future::ready(()),
+        ));
+        let core::task::Poll::Ready(Err(ContentError::Pending {
+            outstanding,
+            deadline,
+        })) = result
+        else {
+            panic!("missing first frame must fail at the content deadline: {result:?}");
+        };
+        assert_eq!(deadline, Duration::from_millis(50));
+        assert_eq!(outstanding.len(), 1);
+        assert_eq!(outstanding[0].view(), "Video");
+        assert_eq!(outstanding[0].detail(), "file:///tmp/stalled.mp4");
+    }
+
+    #[test]
+    fn first_frame_ledger_releases_on_unmount_and_reowes_atomically_on_source_change() {
+        use super::{ContentLedger, Environment, FirstFrameLedger, Signal, Url};
+        use core::cell::Cell;
+
+        let ledger = ContentLedger::new();
+        let env = Environment::new().extending(ledger.clone());
+        let first_url: Url = "file:///tmp/first.mp4".parse().expect("valid URL");
+        let second_url: Url = "file:///tmp/second.mp4".parse().expect("valid URL");
+        let mut first_frame = FirstFrameLedger::new::<waterui_video::Video>(&env, &first_url);
+
+        // Watch pending count to verify switching sources never dips to zero.
+        let saw_zero = Rc::new(Cell::new(false));
+        let saw_zero_watch = Rc::clone(&saw_zero);
+        let _guard = ledger.pending().watch(move |ctx| {
+            if ctx.into_value() == 0 {
+                saw_zero_watch.set(true);
+            }
+        });
+
+        first_frame.reset_for_source(&second_url);
+        assert!(
+            !saw_zero.get(),
+            "switching video source must register the new owed entry before dropping the old one"
+        );
+        let outstanding = ledger.outstanding();
+        assert_eq!(outstanding.len(), 1);
+        assert_eq!(outstanding[0].view(), "Video");
+        assert_eq!(outstanding[0].detail(), "file:///tmp/second.mp4");
+
+        // Unmounting before the first frame arrives drops the ledger entry cleanly.
+        drop(first_frame);
+        assert_eq!(ledger.outstanding(), []);
+        assert!(matches!(
+            poll_once(ledger.settled()),
+            core::task::Poll::Ready(Ok(()))
+        ));
     }
 }
