@@ -39,6 +39,7 @@ waterui-accessibility = { version = "0.5.1", git = "https://github.com/water-rs/
 waterui-animation = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-interaction = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-core = { version = "0.5.1" }
+waterui-capture = { version = "0.5.1", default-features = false }
 waterui-layout = { version = "0.5.1" }
 waterui-controls = { version = "0.5.1" }
 waterui-graphics = { version = "0.5.1", features = ["gpu"] }
