@@ -7,7 +7,7 @@ use std::{
     fs,
     num::{NonZeroU64, NonZeroUsize},
     path::{Path, PathBuf},
-    rc::Rc,
+    rc::{Rc, Weak},
     sync::{
         Arc, Mutex,
         mpsc::{self, Receiver, TryRecvError},
@@ -2953,31 +2953,41 @@ impl VideoRenderer {
             .pump_wake_receiver
             .take()
             .expect("the pump's wake receiver is installed once");
-        let weak = Rc::downgrade(this);
-        spawn_local(async move {
-            loop {
+        spawn_local(Self::pump_loop(Rc::downgrade(this), wake)).detach();
+    }
+
+    #[expect(
+        clippy::future_not_send,
+        reason = "the pump loop runs on the UI thread via spawn_local"
+    )]
+    async fn pump_loop(weak: Weak<RefCell<Self>>, wake: AsyncReceiver<()>) {
+        loop {
+            let delay = {
                 let Some(this) = weak.upgrade() else {
                     break;
                 };
-                let delay = this.borrow().next_pump_delay();
-                futures::select_biased! {
-                    waked = wake.recv().fuse() => { let _ = waked; }
-                    () = futures_timer::Delay::new(delay).fuse() => {}
+                this.borrow().next_pump_delay()
+            };
+            futures::select_biased! {
+                waked = wake.recv().fuse() => {
+                    if waked.is_err() {
+                        break;
+                    }
                 }
-                let Some(this) = weak.upgrade() else {
-                    break;
-                };
-                this.borrow_mut().step_playback();
-                // Reported outside the renderer's borrow: a size change lays
-                // the video out again, and measuring reads the renderer.
-                let (size, dimensions) = {
-                    let renderer = this.borrow();
-                    (renderer.size.clone(), renderer.current_video_dimensions())
-                };
-                size.report(dimensions);
+                () = futures_timer::Delay::new(delay).fuse() => {}
             }
-        })
-        .detach();
+            let Some(this) = weak.upgrade() else {
+                break;
+            };
+            this.borrow_mut().step_playback();
+            // Reported outside the renderer's borrow: a size change lays
+            // the video out again, and measuring reads the renderer.
+            let (size, dimensions) = {
+                let renderer = this.borrow();
+                (renderer.size.clone(), renderer.current_video_dimensions())
+            };
+            size.report(dimensions);
+        }
     }
 
     fn update_color_profile(&mut self, profile: VideoColorInfo, source_label: &str) {
@@ -7448,5 +7458,139 @@ mod tests {
             poll_once(ledger.settled()),
             core::task::Poll::Ready(Ok(()))
         ));
+    }
+
+    struct NoopTask<T>(core::marker::PhantomData<T>);
+
+    impl<T> core::future::Future for NoopTask<T> {
+        type Output = T;
+        fn poll(
+            self: core::pin::Pin<&mut Self>,
+            _cx: &mut core::task::Context<'_>,
+        ) -> core::task::Poll<Self::Output> {
+            core::task::Poll::Pending
+        }
+    }
+
+    impl<T> executor_core::Task<T> for NoopTask<T> {
+        fn poll_result(
+            self: core::pin::Pin<&mut Self>,
+            _cx: &mut core::task::Context<'_>,
+        ) -> core::task::Poll<Result<T, Box<dyn core::any::Any + Send>>> {
+            core::task::Poll::Pending
+        }
+    }
+
+    struct NoopLocalExecutor;
+
+    impl executor_core::LocalExecutor for NoopLocalExecutor {
+        type Task<T: 'static> = NoopTask<T>;
+        fn spawn_local<Fut>(&self, _fut: Fut) -> Self::Task<Fut::Output>
+        where
+            Fut: core::future::Future + 'static,
+        {
+            NoopTask(core::marker::PhantomData)
+        }
+    }
+
+    #[test]
+    fn pump_loop_does_not_retain_renderer_or_ledger_across_await() {
+        use super::{
+            AudioOutput, ContentLedger, Environment, FirstFrameLedger, NativeVideoConfig,
+            PreparedPlayback, Url, VideoRenderer, VideoSurfaceConfig,
+            new_picture_in_picture_host_id, prepare_playback, ui_update_channel,
+        };
+        use core::future::Future;
+        use core::pin::pin;
+        use core::task::{Context, Poll, Waker};
+        use nami::Binding;
+        use waterui_core::{AnyView, Native, View};
+        use waterui_video::Video;
+
+        let _ = executor_core::try_init_local_executor(NoopLocalExecutor);
+
+        let ledger = ContentLedger::new();
+        let env = Environment::new().extending(ledger.clone());
+        let url: Url = "file:///tmp/pump-drop.mp4".parse().expect("valid URL");
+        let native_config = *AnyView::new(View::body(waterui_video::video(url.clone()), &env))
+            .downcast::<Option<Native<NativeVideoConfig>>>()
+            .expect("Video::body produces Option<Native<NativeVideoConfig>>");
+        let (playback, content_mode, projection) = native_config
+            .expect("direct URL Video resolves to NativeVideoConfig")
+            .into_inner()
+            .into_parts();
+        let PreparedPlayback {
+            controller,
+            source,
+            subtitle_selection,
+            audio_track_selection,
+            video_track_selection,
+            has_next,
+            has_previous,
+            volume,
+            muted,
+            playback_rate,
+            preserve_pitch,
+            playback_ui,
+            playback_policy,
+            ..
+        } = prepare_playback(playback);
+        let (ui_updates, _ui_receivers) = ui_update_channel();
+        let first_frame_ledger = FirstFrameLedger::new::<Video>(&env, &url);
+        let config = VideoSurfaceConfig {
+            controller,
+            playback: playback_ui,
+            source,
+            subtitle_selection,
+            audio_track_selection,
+            video_track_selection,
+            has_next,
+            has_previous,
+            volume,
+            muted,
+            playback_rate,
+            preserve_pitch,
+            content_mode,
+            projection,
+            playback_policy,
+            audio_output: AudioOutput::default(),
+            skip_silence: Binding::bool(false),
+            #[cfg(target_os = "android")]
+            license_server: None,
+            ui_updates,
+            player: None,
+            first_frame_ledger,
+        };
+        #[cfg(target_os = "android")]
+        let renderer = {
+            let (_bridge, receiver) = super::video_surface_channel();
+            VideoRenderer::new(new_picture_in_picture_host_id(), config, receiver)
+        };
+        #[cfg(not(target_os = "android"))]
+        let renderer = VideoRenderer::new(new_picture_in_picture_host_id(), config);
+        let renderer = Rc::new(RefCell::new(renderer));
+        let wake = renderer
+            .borrow_mut()
+            .pump_wake_receiver
+            .take()
+            .expect("pump wake receiver present");
+
+        let mut pump = pin!(VideoRenderer::pump_loop(Rc::downgrade(&renderer), wake));
+        let mut cx = Context::from_waker(Waker::noop());
+        assert!(matches!(pump.as_mut().poll(&mut cx), Poll::Pending));
+        assert_eq!(
+            Rc::strong_count(&renderer),
+            1,
+            "suspended pump loop must not hold a strong reference to VideoRenderer"
+        );
+        assert_eq!(ledger.outstanding().len(), 1);
+
+        drop(renderer);
+        assert_eq!(
+            ledger.outstanding(),
+            [],
+            "dropping the view's VideoRenderer must release its owed ledger entry immediately"
+        );
+        assert!(matches!(pump.as_mut().poll(&mut cx), Poll::Ready(())));
     }
 }
