@@ -6,8 +6,8 @@ use waterui::Signal as _;
 use waterui::View;
 use waterui::ViewExt as _;
 use waterui_testing::{
-    Expectation, OffscreenApp, Role, RuntimeDriver, Selector, SemanticApp, UiBuilder, WaitOptions,
-    WaitResult,
+    Expectation, OffscreenApp, OffscreenSession, Role, Selector, SemanticApp, UiBuilder,
+    WaitOptions, WaitResult,
 };
 use waterui_video::{
     MediaItem, PlaybackPhase, PlaybackSession, PlayerController, Playlist, Url, VideoEvent,
@@ -21,7 +21,7 @@ fn missing_video_url() -> Url {
     ))
 }
 
-fn tree_debug<R: RuntimeDriver>(app: &mut SemanticApp<R>) -> String {
+fn tree_debug<R: OffscreenSession>(app: &mut SemanticApp<R>) -> String {
     let buttons = app
         .query()
         .role(Role::BUTTON)
@@ -72,7 +72,7 @@ fn raw_video_view() -> impl View {
     video(missing_video_url()).size(240.0, 160.0)
 }
 
-fn assert_initial_player_semantics<R: RuntimeDriver>(app: &mut SemanticApp<R>) {
+fn assert_initial_player_semantics<R: OffscreenSession>(app: &mut SemanticApp<R>) {
     for label in [
         "Play",
         "Mute",
@@ -141,7 +141,11 @@ fn assert_queue_navigation_reacts(app: &mut SemanticApp, controller: &PlayerCont
         .assert_not_exists();
 }
 
-fn tap_and_assert_label<R: RuntimeDriver>(app: &mut SemanticApp<R>, current: &str, updated: &str) {
+fn tap_and_assert_label<R: OffscreenSession>(
+    app: &mut SemanticApp<R>,
+    current: &str,
+    updated: &str,
+) {
     app.query().role(Role::BUTTON).label(current).tap();
     let expected = Expectation::exists(Selector::default().role(Role::BUTTON).label(updated));
     assert_eq!(
@@ -152,7 +156,7 @@ fn tap_and_assert_label<R: RuntimeDriver>(app: &mut SemanticApp<R>, current: &st
     );
 }
 
-fn assert_non_transport_controls_react<R: RuntimeDriver>(app: &mut SemanticApp<R>) {
+fn assert_non_transport_controls_react<R: OffscreenSession>(app: &mut SemanticApp<R>) {
     tap_and_assert_label(app, "Mute", "Unmute");
     tap_and_assert_label(app, "Playback speed 1.0 times", "Playback speed 1.5 times");
     tap_and_assert_label(
@@ -197,7 +201,7 @@ fn video_player_controls_are_accessible_and_reactive(ui: UiBuilder) {
     assert_non_transport_controls_react(&mut app);
 }
 
-#[waterui::test(theme = hydrolysis_m3::Material3::defaults(), viewport = (480, 320))]
+#[waterui::test(theme = waterui_testing::TestStyle::new(), viewport = (480, 320))]
 fn self_drawn_player_controls_render_without_retrying_a_failed_source(ui: UiBuilder) {
     let decoder_errors = Rc::new(RefCell::new(Vec::new()));
     let decoder_errors_for_view = Rc::clone(&decoder_errors);

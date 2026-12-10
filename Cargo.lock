@@ -229,12 +229,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "array-const-fn-init"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8bcb85e548c05d407fa6faff46b750ba287714ef32afc0f5e15b4641ffd6affb"
-
-[[package]]
 name = "arrayref"
 version = "0.3.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -607,11 +601,11 @@ dependencies = [
 
 [[package]]
 name = "bit-set"
-version = "0.10.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09ec2f926cc3060f09db9ebc5b52823d85268d24bb917e472c0c4bea35780a7d"
+checksum = "56d87354e4229f54a44f7bf2435906a4656dba36026ab6eaca629a2c436a691c"
 dependencies = [
- "bit-vec 0.9.1",
+ "bit-vec 0.10.2",
 ]
 
 [[package]]
@@ -622,9 +616,9 @@ checksum = "5e764a1d40d510daf35e07be9eb06e75770908c27d411ee6c92109c9840eaaf7"
 
 [[package]]
 name = "bit-vec"
-version = "0.9.1"
+version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b71798fca2c1fe1086445a7258a4bc81e6e49dcd24c8d0dd9a1e57395b603f51"
+checksum = "72503af1e72be411d74ca45cd6b309878fcb35354e252fc2a3a8bda3a97082a0"
 
 [[package]]
 name = "bitflags"
@@ -707,29 +701,6 @@ dependencies = [
  "futures-io",
  "futures-lite",
  "piper",
-]
-
-[[package]]
-name = "bon"
-version = "3.10.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a05442cd7005532d0cfedec676b5b9333d2b4c7c3afabe2b1a9ce2742fbe2ee6"
-dependencies = [
- "bon-macros",
-]
-
-[[package]]
-name = "bon-macros"
-version = "3.10.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "93833e97ac7c46ba97045afcf247238c27057538fcf2f06344662ddd5f567be6"
-dependencies = [
- "darling",
- "ident_case",
- "prettyplease",
- "proc-macro2",
- "quote",
- "syn 3.0.10",
 ]
 
 [[package]]
@@ -850,7 +821,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "410e22339ff9a7d87dd747b3769e67dbdd93863c7f2eeb704f8d726217fa5e7b"
 dependencies = [
  "bytes",
- "serde",
 ]
 
 [[package]]
@@ -960,14 +930,16 @@ dependencies = [
 [[package]]
 name = "cherenkov"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "arc-swap",
  "async-channel",
+ "async-io",
+ "blocking",
  "cherenkov-record",
  "crossbeam-channel",
+ "executor-core",
  "filtrate-core",
- "futures-lite",
  "gloo-timers",
  "kurbo",
  "libm",
@@ -984,10 +956,11 @@ dependencies = [
 [[package]]
 name = "cherenkov-gpu"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "ash",
  "block2 0.6.2",
+ "blocking",
  "bytemuck",
  "cherenkov",
  "cherenkov-record",
@@ -1039,7 +1012,7 @@ dependencies = [
 [[package]]
 name = "cherenkov-record"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "cherenkov-shader",
  "color",
@@ -1048,6 +1021,7 @@ dependencies = [
  "nami-core",
  "rustc-hash 2.1.3",
  "serde",
+ "skrifa 0.48.0",
  "thiserror 2.0.21",
  "waterui-contract",
  "waterui-easing",
@@ -1058,7 +1032,7 @@ dependencies = [
 [[package]]
 name = "cherenkov-shader"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "naga",
  "thiserror 2.0.21",
@@ -1067,7 +1041,7 @@ dependencies = [
 [[package]]
 name = "cherenkov-simd"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "fearless_simd",
 ]
@@ -1075,7 +1049,7 @@ dependencies = [
 [[package]]
 name = "cherenkov-stroke"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "kurbo",
  "num-bigint",
@@ -1109,7 +1083,7 @@ dependencies = [
 [[package]]
 name = "cocoa-ui"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "bitflags 2.13.2",
  "block2 0.6.2",
@@ -1136,8 +1110,6 @@ dependencies = [
  "waterui-contract",
  "waterui-easing",
  "waterui-frame-rate",
- "wgpu",
- "wgpu-hal",
 ]
 
 [[package]]
@@ -1178,12 +1150,11 @@ dependencies = [
 
 [[package]]
 name = "compio-buf"
-version = "0.8.3"
+version = "0.9.0-beta.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b51a2c35873865376ed4cdb6cfeb602b6cf569815f017ddd7bd8f86ad49b34c7"
+checksum = "3b29552af7a7865d9a44f42ffd617ac5cb992296c47f8eb4754eee5d78d5d7f3"
 dependencies = [
  "bytes",
- "libc",
 ]
 
 [[package]]
@@ -1250,9 +1221,6 @@ dependencies = [
  "document-features",
  "idna",
  "log",
- "serde",
- "serde_derive",
- "serde_json",
  "time",
  "url",
 ]
@@ -1379,12 +1347,6 @@ checksum = "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945"
 dependencies = [
  "cfg-if",
 ]
-
-[[package]]
-name = "critical-section"
-version = "1.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "790eea4361631c5e7d22598ecd5723ff611904e3344ce8720784c93e3d83d40b"
 
 [[package]]
 name = "crossbeam-channel"
@@ -1687,6 +1649,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 
 [[package]]
+name = "embedded-io"
+version = "0.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9eb1aa714776b75c7e67e1da744b81a129b3ff919c8712b5e1b32252c1f07cc7"
+
+[[package]]
+name = "embedded-io-async"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2564b9f813c544241430e147d8bc454815ef9ac998878d30cc3055449f7fd4c0"
+dependencies = [
+ "embedded-io",
+]
+
+[[package]]
 name = "encoding_rs"
 version = "0.8.44"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1806,9 +1783,9 @@ dependencies = [
 
 [[package]]
 name = "executor-core"
-version = "0.7.2"
+version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e23c83035e046cd2f832c9979c4398fedf0a5d2f3b82870b119c28f24949d45"
+checksum = "f012b0a21ff57846db90d8c9174a5c1f954112adabbb6751e89689581271658e"
 dependencies = [
  "async-channel",
  "async-executor",
@@ -1933,7 +1910,7 @@ dependencies = [
 [[package]]
 name = "filtrate"
 version = "0.2.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "blocking",
  "bytemuck",
@@ -1956,7 +1933,7 @@ dependencies = [
 [[package]]
 name = "filtrate-core"
 version = "0.2.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "askama",
 ]
@@ -1964,7 +1941,7 @@ dependencies = [
 [[package]]
 name = "filtrate-derive"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -2399,74 +2376,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
 
 [[package]]
-name = "hickory-net"
-version = "0.26.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea9b43710d47761c90da994eeec7e1bee50095f2b4bcdfd42acd67ca5f814e47"
-dependencies = [
- "async-trait",
- "cfg-if",
- "data-encoding",
- "futures-channel",
- "futures-io",
- "futures-util",
- "hickory-proto",
- "idna",
- "ipnet",
- "jni 0.22.4",
- "rand",
- "thiserror 2.0.21",
- "tinyvec",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "hickory-proto"
-version = "0.26.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "927c672dc4fd1e4b7cfcb7b751fe1d5766638080b8d243b78165ef660c2061e7"
-dependencies = [
- "data-encoding",
- "idna",
- "ipnet",
- "jni 0.22.4",
- "once_cell",
- "prefix-trie",
- "rand",
- "ring",
- "thiserror 2.0.21",
- "tinyvec",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "hickory-resolver"
-version = "0.26.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e847eb9a1b4e6bd038c2ff9400aff8ba02b450baa7f691bc56359c9af0418145"
-dependencies = [
- "cfg-if",
- "futures-util",
- "hickory-net",
- "hickory-proto",
- "ipconfig",
- "ipnet",
- "jni 0.22.4",
- "moka",
- "ndk-context",
- "once_cell",
- "parking_lot",
- "rand",
- "resolv-conf",
- "smallvec",
- "system-configuration 0.8.0",
- "thiserror 2.0.21",
- "tracing",
-]
-
-[[package]]
 name = "http"
 version = "1.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2501,9 +2410,9 @@ dependencies = [
 
 [[package]]
 name = "http-kit"
-version = "0.8.2"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "960febb0754b5f7fb0fd404ddf39be6aca98e64bbc874e1051bcbe2ff3c01907"
+checksum = "e649ae86b6d0263265024a61b89b6ecb522988b2acbe4a87f58feb093417b3ac"
 dependencies = [
  "bytes",
  "bytestr",
@@ -2512,7 +2421,6 @@ dependencies = [
  "futures-lite",
  "http",
  "http-body",
- "http-body-util",
  "mime",
  "pin-project-lite",
  "serde",
@@ -2521,10 +2429,28 @@ dependencies = [
 ]
 
 [[package]]
-name = "http-kit-io"
-version = "0.6.2"
+name = "http-kit-h1"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0c626295762e8c3a72d1aadd09e3c7884a1449069a5d140659a2b34d8f8440d2"
+checksum = "7c765300e33c9d51379544f201cd2f21620de3d63bc6edb1f13682595d29d6fc"
+dependencies = [
+ "async-channel",
+ "bytes",
+ "futures-lite",
+ "http",
+ "http-kit",
+ "http-kit-io",
+ "httparse",
+ "httpdate",
+ "thiserror 2.0.21",
+ "tracing",
+]
+
+[[package]]
+name = "http-kit-io"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cfd570175eb9f5e2515f68f8d3294bf452ec2bd0efc4d7c70da48c3fe6f23364"
 dependencies = [
  "bytes",
  "compio-buf",
@@ -2558,7 +2484,7 @@ dependencies = [
 [[package]]
 name = "hydrolysis"
 version = "0.3.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "accesskit",
  "accesskit_ios",
@@ -2632,7 +2558,7 @@ dependencies = [
  "waterui-layout",
  "waterui-locale",
  "waterui-shape",
- "waterui-signal",
+ "waterui-signal 0.5.1 (git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31)",
  "waterui-structural-transition",
  "waterui-text",
  "waterui-url",
@@ -2650,33 +2576,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "hydrolysis-m3"
-version = "0.3.1"
-source = "git+https://github.com/water-rs/hydrolysis-m3?branch=main#3ab06e369f33ab17362808a3c9474cf3cd8fa0d5"
-dependencies = [
- "executor-core",
- "hydrolysis-style",
- "material-color-utils",
- "nami",
- "native-executor",
- "num-traits",
- "waterui-accessibility",
- "waterui-animation",
- "waterui-controls",
- "waterui-core",
- "waterui-graphics",
- "waterui-interaction",
- "waterui-layout",
- "waterui-navigation",
- "waterui-shape",
- "waterui-signal",
- "waterui-text",
-]
-
-[[package]]
 name = "hydrolysis-style"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "cherenkov-record",
  "kurbo",
@@ -2726,7 +2628,7 @@ dependencies = [
  "ipnet",
  "percent-encoding",
  "pin-project-lite",
- "system-configuration 0.7.0",
+ "system-configuration",
  "tower-service",
  "tracing",
  "windows-registry",
@@ -3275,26 +3177,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "ipconfig"
-version = "0.3.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4d40460c0ce33d6ce4b0630ad68ff63d6661961c48b6dba35e5a4d81cfb48222"
-dependencies = [
- "socket2",
- "widestring",
- "windows-registry",
- "windows-result",
- "windows-sys 0.61.2",
-]
-
-[[package]]
 name = "ipnet"
 version = "2.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433"
-dependencies = [
- "serde",
-]
 
 [[package]]
 name = "iso-639"
@@ -3719,6 +3605,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b0d28e293f2b8c9d2b2d1c0193bd3c1cbdc0d2cf396888dc01162f7cf9d6c3f3"
 
 [[package]]
+name = "macro_rules_attribute"
+version = "0.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b3ae8f6d608c795738406608304d30a2dfbdc8e58e44f7ba43236da5208ded3c"
+dependencies = [
+ "macro_rules_attribute-proc_macro",
+ "pastey",
+]
+
+[[package]]
+name = "macro_rules_attribute-proc_macro"
+version = "0.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fc04a4c58212d57930a24bf47d3fa87485264a3a054e9c10e042eb373573ad3c"
+
+[[package]]
 name = "macroific"
 version = "2.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3824,18 +3726,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "material-color-utils"
-version = "0.1.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "675994c58762c15c884efab42998c09209f2c451be302e839222fa9e805363fa"
-dependencies = [
- "bon",
- "indexmap 2.14.2",
- "papaya",
- "thiserror 2.0.21",
-]
-
-[[package]]
 name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3894,23 +3784,6 @@ dependencies = [
  "libc",
  "wasi",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "moka"
-version = "0.12.16"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4293f18e7567a1caf3c584855554377025c65e0aa445344d04171f5ad63d19b9"
-dependencies = [
- "crossbeam-channel",
- "crossbeam-epoch",
- "crossbeam-utils",
- "equivalent",
- "parking_lot",
- "portable-atomic",
- "smallvec",
- "tagptr",
- "uuid",
 ]
 
 [[package]]
@@ -4041,11 +3914,12 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 
 [[package]]
 name = "naga"
-version = "30.0.2"
-source = "git+https://github.com/water-rs/wgpu?branch=fix%2Fmetal-shared-memory-v30#68544c99579524dd46cc73eac03b49f8f680b768"
+version = "31.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "17ba9a16a6cd50901d4f029de1ad351bd014bcc23d883c66f1911b0f27b7f508"
 dependencies = [
  "arrayvec",
- "bit-set 0.10.0",
+ "bit-set 0.11.1",
  "bitflags 2.13.2",
  "cfg-if",
  "cfg_aliases",
@@ -4066,13 +3940,14 @@ dependencies = [
 
 [[package]]
 name = "naga-types"
-version = "30.0.2"
-source = "git+https://github.com/water-rs/wgpu?branch=fix%2Fmetal-shared-memory-v30#68544c99579524dd46cc73eac03b49f8f680b768"
+version = "31.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2428c828d90a9e4a88a0ad1a1e963136a5ae7e852c3bd9c120d6e0cdafa80cc3"
 dependencies = [
+ "bytemuck",
  "hashbrown 0.17.2",
  "indexmap 2.14.2",
  "rustc-hash 1.1.0",
- "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -4950,10 +4825,6 @@ name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
-dependencies = [
- "critical-section",
- "portable-atomic",
-]
 
 [[package]]
 name = "openssl"
@@ -5040,16 +4911,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "80d2043d1f61d77cb2f4b1f7b7b2295f40507f5f8e9d1c8bf10a1ca5f97a3969"
 dependencies = [
  "cc",
-]
-
-[[package]]
-name = "papaya"
-version = "0.2.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "da2442474a9404698c42509b8967f437249dbc7b50493e83020333d3943ec0ae"
-dependencies = [
- "equivalent",
- "seize",
 ]
 
 [[package]]
@@ -5351,19 +5212,6 @@ name = "powerfmt"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4a6394b9e965e73d0a289ee54f589087e2c676aedf60885baf52c76b771e4958"
-
-[[package]]
-name = "prefix-trie"
-version = "0.10.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "77fe9ec8fb906114b52bc2e9aa142ac11817d0fcd33a32fb2feb94d823ad9a4d"
-dependencies = [
- "array-const-fn-init",
- "either",
- "ipnet",
- "num-traits",
- "smallvec",
-]
 
 [[package]]
 name = "presser"
@@ -5674,12 +5522,6 @@ name = "renderdoc-sys"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "19b30a45b0cd0bcca8037f3d0dc3421eaf95327a17cad11964fb8179b4fc4832"
-
-[[package]]
-name = "resolv-conf"
-version = "0.7.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e061d1b48cb8d38042de4ae0a7a6401009d6143dc80d2e2d6f31f0bdd6470c7"
 
 [[package]]
 name = "rfd"
@@ -6019,16 +5861,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "seize"
-version = "0.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5b55fb86dfd3a2f5f76ea78310a88f96c4ea21a3031f8d212443d56123fd0521"
-dependencies = [
- "libc",
- "windows-sys 0.61.2",
-]
-
-[[package]]
 name = "semver"
 version = "1.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6177,8 +6009,9 @@ dependencies = [
 
 [[package]]
 name = "shaderloom"
-version = "0.2.1"
-source = "git+https://github.com/water-rs/shaderloom?branch=main#74046fe2e685a84bc33174070764ebc8751005a6"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6ad4a383a96135f2798ab419525cb25923e5359cfa481746f8dc8a388be3e99a"
 dependencies = [
  "naga",
  "prettyplease",
@@ -6438,8 +6271,9 @@ dependencies = [
 
 [[package]]
 name = "suiteki"
-version = "0.1.1"
-source = "git+https://github.com/water-rs/suiteki?branch=main#7fa1ee3c3becd21105a1dd886395ffdc56d2a9fc"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "42713b27925c382af7f81305e94e4e9f125bf444ebe78c64aaa309bd78b3b5b3"
 dependencies = [
  "nami-core",
 ]
@@ -6731,17 +6565,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "system-configuration"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "501336eb7ba9e417300a6a0fa985721065467aa83a6dcf0422a8e43e4c0328fa"
-dependencies = [
- "bitflags 2.13.2",
- "core-foundation 0.10.1",
- "system-configuration-sys",
-]
-
-[[package]]
 name = "system-configuration-sys"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6750,12 +6573,6 @@ dependencies = [
  "core-foundation-sys",
  "libc",
 ]
-
-[[package]]
-name = "tagptr"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b2093cf4c8eb1e67749a6762251bc9cd836b6fc171623bd0a9d324d37af2417"
 
 [[package]]
 name = "tempfile"
@@ -7413,8 +7230,9 @@ dependencies = [
 
 [[package]]
 name = "waterkit-audio"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8aea5e05a100f3aff1286a0fa839503d83f7008171dda3d9258fa07ca07dde79"
 dependencies = [
  "async-channel",
  "block2 0.6.2",
@@ -7449,8 +7267,8 @@ dependencies = [
  "tracing",
  "url",
  "wasm-bindgen",
- "waterkit-build",
- "waterkit-core",
+ "waterkit-build 0.4.0",
+ "waterkit-core 0.4.0",
  "web-sys",
  "windows",
  "zbus 6.6.0",
@@ -7459,8 +7277,21 @@ dependencies = [
 
 [[package]]
 name = "waterkit-build"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a189fb6999f33cf19e584b84559fa099c79aa82d28b1faf7fac65dd4997f3c3b"
+dependencies = [
+ "futures-channel",
+ "jni 0.22.4",
+ "ndk-context",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waterkit-build"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0d59ed866766ed9f4c702da526adebc754f94dd1af62b39d0ad92849e923baf6"
 dependencies = [
  "futures-channel",
  "jni 0.22.4",
@@ -7470,8 +7301,9 @@ dependencies = [
 
 [[package]]
 name = "waterkit-clipboard"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "32c2e07a10a62a533cc37df9473e429ef84385285737939e0a774b83a354aa66"
 dependencies = [
  "async-channel",
  "block2 0.6.2",
@@ -7493,8 +7325,8 @@ dependencies = [
  "tracing",
  "url",
  "wasm-bindgen-futures",
- "waterkit-build",
- "waterkit-core",
+ "waterkit-build 0.4.0",
+ "waterkit-core 0.4.0",
  "web-sys",
  "windows",
  "wl-clipboard-rs",
@@ -7503,8 +7335,44 @@ dependencies = [
 
 [[package]]
 name = "waterkit-codec"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0ae7fdc3aaecf5ebcab6379f3f2bec47de4391cd141ee97a40cf26a3f75745ff"
+dependencies = [
+ "avif-parse",
+ "cfg_aliases",
+ "half",
+ "image",
+ "jni 0.22.4",
+ "libc",
+ "moxcms 0.9.2",
+ "ndk",
+ "ndk-sys",
+ "objc2 0.6.5",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-core-image 0.3.2",
+ "objc2-core-media",
+ "objc2-core-video",
+ "objc2-foundation 0.3.2",
+ "objc2-image-io",
+ "objc2-io-surface",
+ "objc2-video-toolbox",
+ "rav1d",
+ "thiserror 2.0.21",
+ "tracing",
+ "waterkit-build 0.3.1",
+ "waterkit-core 0.3.1",
+ "waterkit-video-core 0.3.1",
+ "windows",
+ "yuv",
+]
+
+[[package]]
+name = "waterkit-codec"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "12167c018467d797c57003de1188b74b024e7d7f0e69dec110b4c72789f2be24"
 dependencies = [
  "avif-parse",
  "cfg_aliases",
@@ -7530,9 +7398,9 @@ dependencies = [
  "shaderloom",
  "thiserror 2.0.21",
  "tracing",
- "waterkit-build",
- "waterkit-core",
- "waterkit-video-core",
+ "waterkit-build 0.4.0",
+ "waterkit-core 0.4.0",
+ "waterkit-video-core 0.4.0",
  "wgpu",
  "wgpu-hal",
  "windows",
@@ -7541,8 +7409,26 @@ dependencies = [
 
 [[package]]
 name = "waterkit-core"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "488e1b1672b0451009897fedfad7ef987ff4484cc00478ad6eae3e9b16068a4a"
+dependencies = [
+ "dispatch2",
+ "executor-core",
+ "futures",
+ "jiff 0.2.46",
+ "nami",
+ "objc2 0.6.5",
+ "objc2-foundation 0.3.2",
+ "thiserror 2.0.21",
+ "uuid",
+]
+
+[[package]]
+name = "waterkit-core"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6793a7595734131ffb7b15001b6b1d64bce44c0513502c08e09dd047f1a63006"
 dependencies = [
  "dispatch2",
  "executor-core",
@@ -7557,9 +7443,9 @@ dependencies = [
 
 [[package]]
 name = "waterkit-deeplink"
-version = "0.3.0"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1df1f0f81e2cfab20fd89cd12e335b9efa505553b0177dcb98b44bb4fc4357e"
+checksum = "76e387d8b3250d2407092e4c1bb2676d2eef4078e11c88d48b94ed0d51866ff7"
 dependencies = [
  "async-channel",
  "block2 0.6.2",
@@ -7574,16 +7460,17 @@ dependencies = [
  "objc2-ui-kit 0.3.2",
  "thiserror 2.0.21",
  "url",
- "waterkit-build",
- "waterkit-core",
+ "waterkit-build 0.4.0",
+ "waterkit-core 0.4.0",
  "windows",
  "zbus 6.6.0",
 ]
 
 [[package]]
 name = "waterkit-dialog"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8f12f5800405fc3a91b004fd3932d36cb98b44c0175ca1794b573a013b779fcd"
 dependencies = [
  "block2 0.6.2",
  "dispatch2",
@@ -7598,15 +7485,16 @@ dependencies = [
  "rfd",
  "roxmltree",
  "thiserror 2.0.21",
- "waterkit-build",
- "waterkit-core",
+ "waterkit-build 0.4.0",
+ "waterkit-core 0.4.0",
  "waterkit-fs",
 ]
 
 [[package]]
 name = "waterkit-fs"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d1ec9dd9aae29705da6c9beb6ae97e011f4adfbbd93d66fa04d4ec07124b123a"
 dependencies = [
  "async-fs",
  "dirs",
@@ -7617,15 +7505,15 @@ dependencies = [
  "serde_json",
  "thiserror 2.0.21",
  "tracing",
- "waterkit-build",
+ "waterkit-build 0.4.0",
  "windows",
 ]
 
 [[package]]
 name = "waterkit-menu"
-version = "0.3.0"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3ab03d61d25bbcc653b6695b71cf8f73ab5e16690b3419daffdba1e5945fe28e"
+checksum = "a58c358ddd36a0ba00241019752e1607fc50df558298d5b0c342430d710ba94b"
 dependencies = [
  "async-channel",
  "futures",
@@ -7639,19 +7527,21 @@ dependencies = [
 
 [[package]]
 name = "waterkit-video"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8f6d4fac214f198dba39b19f5b84eb665fe3f9d06089a9999c815998a1975283"
 dependencies = [
  "waterkit-video-container",
- "waterkit-video-core",
+ "waterkit-video-core 0.4.0",
  "waterkit-video-player",
  "waterkit-video-streaming",
 ]
 
 [[package]]
 name = "waterkit-video-container"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f1de0a551fd76bf841253ae351c749d054f2b4b94a9fdc7a2c3686ddd9766ed6"
 dependencies = [
  "broadcast-common",
  "byteorder",
@@ -7660,21 +7550,32 @@ dependencies = [
  "quick-xml 0.42.0",
  "subtp",
  "transmux",
- "waterkit-video-core",
+ "waterkit-video-core 0.4.0",
 ]
 
 [[package]]
 name = "waterkit-video-core"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5c80931202bca73461ad11452c50b8975c2c33573de25a75c24370393238b25c"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waterkit-video-core"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "211a067e5fd26a01f1b17b6a2ba7618d23ab244df3e8df0180b901f571be2db3"
 dependencies = [
  "thiserror 2.0.21",
 ]
 
 [[package]]
 name = "waterkit-video-player"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "64b35ce83a710f9ec5f78c8f65d06867a449ab18e28c0018c55bf5a96519655b"
 dependencies = [
  "aes",
  "async-channel",
@@ -7698,18 +7599,19 @@ dependencies = [
  "objc2-quartz-core 0.3.2",
  "tracing",
  "waterkit-audio",
- "waterkit-build",
- "waterkit-codec",
- "waterkit-core",
+ "waterkit-build 0.4.0",
+ "waterkit-codec 0.4.0",
+ "waterkit-core 0.4.0",
  "waterkit-video-container",
- "waterkit-video-core",
+ "waterkit-video-core 0.4.0",
  "waterkit-video-streaming",
 ]
 
 [[package]]
 name = "waterkit-video-streaming"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "af58d7542a0b2d502e6fb332be22b7db13e480a13490607a236c9c5338f2012d"
 dependencies = [
  "async-fs",
  "base64",
@@ -7723,7 +7625,7 @@ dependencies = [
  "quick-m3u8",
  "url",
  "uuid",
- "waterkit-video-core",
+ "waterkit-video-core 0.4.0",
  "windows",
  "zenwave",
 ]
@@ -7731,7 +7633,7 @@ dependencies = [
 [[package]]
 name = "waterui"
 version = "0.5.2"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "waterui-internal",
 ]
@@ -7739,7 +7641,7 @@ dependencies = [
 [[package]]
 name = "waterui-accessibility"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "nami",
  "suiteki",
@@ -7750,7 +7652,7 @@ dependencies = [
 [[package]]
 name = "waterui-animation"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "nami",
  "smallvec",
@@ -7763,7 +7665,7 @@ dependencies = [
 [[package]]
 name = "waterui-apple-menu"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "cocoa-ui",
  "nami",
@@ -7775,7 +7677,7 @@ dependencies = [
 [[package]]
 name = "waterui-assets"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "blocking",
  "memmap2",
@@ -7789,7 +7691,7 @@ dependencies = [
 [[package]]
 name = "waterui-assets-core"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "blocking",
  "tempfile",
@@ -7799,7 +7701,7 @@ dependencies = [
 [[package]]
 name = "waterui-assets-macros"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -7812,7 +7714,7 @@ dependencies = [
 [[package]]
 name = "waterui-assets-planner"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "cargo_metadata",
  "heck",
@@ -7828,10 +7730,12 @@ dependencies = [
 [[package]]
 name = "waterui-backend-core"
 version = "0.5.2"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
+ "accesskit",
  "cpu-time",
  "executor-core",
+ "keyboard-types",
  "kurbo",
  "nami",
  "native-executor",
@@ -7842,6 +7746,7 @@ dependencies = [
  "tracing-subscriber",
  "waterui-accessibility",
  "waterui-animation",
+ "waterui-capture",
  "waterui-controls",
  "waterui-core",
  "waterui-form",
@@ -7854,7 +7759,7 @@ dependencies = [
  "waterui-navigation",
  "waterui-resources",
  "waterui-shape",
- "waterui-signal",
+ "waterui-signal 0.5.1 (git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31)",
  "waterui-structural-transition",
  "waterui-text",
  "waterui-video",
@@ -7865,7 +7770,7 @@ dependencies = [
 [[package]]
 name = "waterui-capture"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "nami",
  "thiserror 2.0.21",
@@ -7875,7 +7780,7 @@ dependencies = [
 [[package]]
 name = "waterui-color"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "cherenkov-record",
  "color",
@@ -7884,13 +7789,13 @@ dependencies = [
  "pastey",
  "waterui-animation",
  "waterui-core",
- "waterui-signal",
+ "waterui-signal 0.5.1 (git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31)",
 ]
 
 [[package]]
 name = "waterui-contract"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "tracing",
 ]
@@ -7898,7 +7803,7 @@ dependencies = [
 [[package]]
 name = "waterui-controls"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "executor-core",
  "nami",
@@ -7917,7 +7822,7 @@ dependencies = [
  "waterui-locale",
  "waterui-macros",
  "waterui-shape",
- "waterui-signal",
+ "waterui-signal 0.5.1 (git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31)",
  "waterui-text",
  "waterui-url",
 ]
@@ -7925,7 +7830,7 @@ dependencies = [
 [[package]]
 name = "waterui-core"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "anyhow",
  "nami",
@@ -7941,12 +7846,12 @@ dependencies = [
 [[package]]
 name = "waterui-easing"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 
 [[package]]
 name = "waterui-form"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "getrandom 0.4.3",
  "jiff 1.1.0",
@@ -7970,7 +7875,7 @@ dependencies = [
 [[package]]
 name = "waterui-frame-rate"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "nami",
 ]
@@ -7978,7 +7883,7 @@ dependencies = [
 [[package]]
 name = "waterui-graphics"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "arc-swap",
  "bytemuck",
@@ -8004,7 +7909,7 @@ dependencies = [
  "waterui-frame-rate",
  "waterui-layout",
  "waterui-macros",
- "waterui-signal",
+ "waterui-signal 0.5.1 (git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31)",
  "waterui-structural-transition",
  "waterui-text",
  "wgpu",
@@ -8014,37 +7919,37 @@ dependencies = [
 [[package]]
 name = "waterui-icon"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "waterui-accessibility",
  "waterui-core",
  "waterui-layout",
  "waterui-shape",
- "waterui-signal",
+ "waterui-signal 0.5.1 (git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31)",
  "waterui-text",
 ]
 
 [[package]]
 name = "waterui-image"
 version = "0.5.0"
-source = "git+https://github.com/water-rs/image?branch=main#1e5f579240911048b8290ea35e494df5f65d328a"
+source = "git+https://github.com/water-rs/image?branch=main#b3a6a4373d28d9cafbfa2414448087ae8e8903cd"
 dependencies = [
  "half",
  "image",
  "mp4-atom",
  "num-traits",
  "thiserror 2.0.21",
- "waterkit-codec",
+ "waterkit-codec 0.3.1",
  "waterui-core",
  "waterui-graphics",
  "waterui-layout",
- "waterui-signal",
+ "waterui-signal 0.5.1 (git+https://github.com/water-rs/waterui?branch=main)",
 ]
 
 [[package]]
 name = "waterui-interaction"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "bitflags 2.13.2",
  "keyboard-types",
@@ -8060,7 +7965,7 @@ dependencies = [
 [[package]]
 name = "waterui-internal"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "nami",
  "suiteki",
@@ -8084,7 +7989,7 @@ dependencies = [
  "waterui-meta",
  "waterui-navigation",
  "waterui-shape",
- "waterui-signal",
+ "waterui-signal 0.5.1 (git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31)",
  "waterui-structural-transition",
  "waterui-svg",
  "waterui-text",
@@ -8095,7 +8000,7 @@ dependencies = [
 [[package]]
 name = "waterui-layout"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "nami",
  "num-traits",
@@ -8103,13 +8008,13 @@ dependencies = [
  "waterui-animation",
  "waterui-contract",
  "waterui-core",
- "waterui-signal",
+ "waterui-signal 0.5.1 (git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31)",
 ]
 
 [[package]]
 name = "waterui-locale"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "fixed_decimal",
  "iana-time-zone",
@@ -8135,7 +8040,7 @@ dependencies = [
 [[package]]
 name = "waterui-locale-parser"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "toml",
 ]
@@ -8143,7 +8048,7 @@ dependencies = [
 [[package]]
 name = "waterui-macros"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "cherenkov-record",
  "heck",
@@ -8159,7 +8064,7 @@ dependencies = [
 [[package]]
 name = "waterui-media"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "blocking",
  "executor-core",
@@ -8186,19 +8091,19 @@ dependencies = [
 [[package]]
 name = "waterui-meta"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 
 [[package]]
 name = "waterui-navigation"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "nami",
  "waterui-controls",
  "waterui-core",
  "waterui-graphics",
  "waterui-interaction",
- "waterui-signal",
+ "waterui-signal 0.5.1 (git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31)",
  "waterui-structural-transition",
  "waterui-text",
  "waterui-url",
@@ -8206,21 +8111,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "waterui-preview-host"
+version = "0.5.1"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
+dependencies = [
+ "thiserror 2.0.21",
+ "tracing",
+ "waterui-backend-core",
+ "waterui-capture",
+ "waterui-preview-protocol",
+]
+
+[[package]]
 name = "waterui-preview-protocol"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "half",
  "png",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
+ "waterui-backend-core",
 ]
 
 [[package]]
 name = "waterui-resources"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "waterui-core",
 ]
@@ -8228,20 +8146,29 @@ dependencies = [
 [[package]]
 name = "waterui-shape"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "nami",
  "waterui-animation",
  "waterui-core",
  "waterui-graphics",
  "waterui-layout",
- "waterui-signal",
+ "waterui-signal 0.5.1 (git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31)",
 ]
 
 [[package]]
 name = "waterui-signal"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
+dependencies = [
+ "nami",
+ "num-traits",
+]
+
+[[package]]
+name = "waterui-signal"
+version = "0.5.1"
+source = "git+https://github.com/water-rs/waterui?branch=main#091842c9a12c967f5d39d686eed11938e59c8088"
 dependencies = [
  "nami",
  "num-traits",
@@ -8250,7 +8177,7 @@ dependencies = [
 [[package]]
 name = "waterui-structural-transition"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "waterui-animation",
  "waterui-core",
@@ -8259,9 +8186,8 @@ dependencies = [
 [[package]]
 name = "waterui-svg"
 version = "0.4.0"
-source = "git+https://github.com/water-rs/svg?branch=main#d07302387eb549e33ceefe198cbc660a692ce1d1"
+source = "git+https://github.com/water-rs/svg?branch=main#696fd5b89c90d40498d35f1a72cda56e8499c5f8"
 dependencies = [
- "suiteki",
  "tracing",
  "usvg",
  "waterui-core",
@@ -8273,13 +8199,14 @@ dependencies = [
 [[package]]
 name = "waterui-testing"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "accesskit",
  "cargo_metadata",
  "executor-core",
  "hydrolysis",
  "image",
+ "keyboard-types",
  "png",
  "pollster",
  "rayon",
@@ -8289,14 +8216,18 @@ dependencies = [
  "thiserror 2.0.21",
  "waterui",
  "waterui-assets-planner",
+ "waterui-backend-core",
+ "waterui-capture",
+ "waterui-controls",
  "waterui-core",
+ "waterui-preview-host",
  "waterui-preview-protocol",
 ]
 
 [[package]]
 name = "waterui-text"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "nami",
  "smallvec",
@@ -8309,13 +8240,13 @@ dependencies = [
  "waterui-core",
  "waterui-locale",
  "waterui-macros",
- "waterui-signal",
+ "waterui-signal 0.5.1 (git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31)",
 ]
 
 [[package]]
 name = "waterui-url"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "base64",
  "nami-core",
@@ -8326,7 +8257,7 @@ dependencies = [
 [[package]]
 name = "waterui-video"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 dependencies = [
  "nami",
  "thiserror 2.0.21",
@@ -8347,7 +8278,6 @@ dependencies = [
  "futures",
  "futures-timer",
  "half",
- "hydrolysis-m3",
  "jni 0.22.4",
  "nami",
  "num-traits",
@@ -8356,8 +8286,8 @@ dependencies = [
  "tracing",
  "uuid",
  "waterkit-audio",
- "waterkit-codec",
- "waterkit-core",
+ "waterkit-codec 0.4.0",
+ "waterkit-core 0.4.0",
  "waterkit-fs",
  "waterkit-video",
  "waterui",
@@ -8377,7 +8307,7 @@ dependencies = [
 [[package]]
 name = "waterui-watcher-set"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
+source = "git+https://github.com/water-rs/waterui?branch=feat%2Fupgrade-wgpu-31#1bfa1563b8728958705e7d19358d5b1fbd9e3fb5"
 
 [[package]]
 name = "wayland-backend"
@@ -8531,6 +8461,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "webpki-roots"
+version = "1.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297"
+dependencies = [
+ "rustls-pki-types",
+]
+
+[[package]]
 name = "weezl"
 version = "0.1.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8538,21 +8477,21 @@ checksum = "a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88"
 
 [[package]]
 name = "wgpu"
-version = "30.0.2"
-source = "git+https://github.com/water-rs/wgpu?branch=fix%2Fmetal-shared-memory-v30#68544c99579524dd46cc73eac03b49f8f680b768"
+version = "31.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "317ad7329421c30fe5a69a906f730dc07af8a20df6341d9289fcff9af7a9b4cf"
 dependencies = [
  "arrayvec",
  "bitflags 2.13.2",
  "bytemuck",
  "cfg-if",
  "cfg_aliases",
+ "concurrent-queue",
  "document-features",
  "hashbrown 0.17.2",
  "js-sys",
  "log",
  "naga",
- "parking_lot",
- "portable-atomic",
  "profiling",
  "raw-window-handle",
  "smallvec",
@@ -8562,17 +8501,19 @@ dependencies = [
  "web-sys",
  "wgpu-core",
  "wgpu-hal",
+ "wgpu-sync",
  "wgpu-types",
 ]
 
 [[package]]
 name = "wgpu-core"
-version = "30.0.2"
-source = "git+https://github.com/water-rs/wgpu?branch=fix%2Fmetal-shared-memory-v30#68544c99579524dd46cc73eac03b49f8f680b768"
+version = "31.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6db6d9be1e22e62742c9471baaa551f6a24accc60ae49deb1c57e43555072827"
 dependencies = [
  "arrayvec",
- "bit-set 0.10.0",
- "bit-vec 0.9.1",
+ "bit-set 0.11.1",
+ "bit-vec 0.10.2",
  "bitflags 2.13.2",
  "bytemuck",
  "cfg_aliases",
@@ -8582,50 +8523,74 @@ dependencies = [
  "log",
  "naga",
  "naga-types",
- "once_cell",
- "parking_lot",
- "portable-atomic",
+ "num-traits",
  "profiling",
  "raw-window-handle",
  "rustc-hash 1.1.0",
+ "scopeguard",
  "smallvec",
  "thiserror 2.0.21",
  "wgpu-core-deps-apple",
  "wgpu-core-deps-emscripten",
- "wgpu-core-deps-windows-linux-android",
+ "wgpu-core-deps-linux-android-bsd",
+ "wgpu-core-deps-wasm",
+ "wgpu-core-deps-windows",
  "wgpu-hal",
  "wgpu-naga-bridge",
+ "wgpu-sync",
  "wgpu-types",
 ]
 
 [[package]]
 name = "wgpu-core-deps-apple"
-version = "30.0.2"
-source = "git+https://github.com/water-rs/wgpu?branch=fix%2Fmetal-shared-memory-v30#68544c99579524dd46cc73eac03b49f8f680b768"
+version = "31.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a7e39e024e1959e515a4f8d25a9b5210e0dc241d9fba1db8d1dd627dfa3f5b58"
 dependencies = [
  "wgpu-hal",
 ]
 
 [[package]]
 name = "wgpu-core-deps-emscripten"
-version = "30.0.2"
-source = "git+https://github.com/water-rs/wgpu?branch=fix%2Fmetal-shared-memory-v30#68544c99579524dd46cc73eac03b49f8f680b768"
+version = "31.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dbc2a9ba7de68873a70ed524f73df471bd8feab47c60993cd265a397972f8dee"
 dependencies = [
  "wgpu-hal",
 ]
 
 [[package]]
-name = "wgpu-core-deps-windows-linux-android"
-version = "30.0.2"
-source = "git+https://github.com/water-rs/wgpu?branch=fix%2Fmetal-shared-memory-v30#68544c99579524dd46cc73eac03b49f8f680b768"
+name = "wgpu-core-deps-linux-android-bsd"
+version = "31.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6678f1b473c26671bcf09fe0e751e56e99a474292e5db391d4fbd459840c520b"
+dependencies = [
+ "wgpu-hal",
+]
+
+[[package]]
+name = "wgpu-core-deps-wasm"
+version = "31.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "87cd8f624ff9d4f905655470cce53738d745f59d68ed8da1909ffbe4e4ae39d7"
+dependencies = [
+ "wgpu-hal",
+]
+
+[[package]]
+name = "wgpu-core-deps-windows"
+version = "31.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e74fbf1552b6da5fde02f849a941b88f3758e739f1a4d28eef9a5bce03b7a0c9"
 dependencies = [
  "wgpu-hal",
 ]
 
 [[package]]
 name = "wgpu-external-frame"
-version = "0.4.0"
-source = "git+https://github.com/water-rs/wgpu-external-frame?branch=main#67af360eec3d310c4a4718610f04bc40ff300649"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "684e262afe03b3edf78668b67f0b748d35f0fc7a23502936803f58f44127d295"
 dependencies = [
  "ash",
  "libc",
@@ -8642,13 +8607,14 @@ dependencies = [
 
 [[package]]
 name = "wgpu-hal"
-version = "30.0.2"
-source = "git+https://github.com/water-rs/wgpu?branch=fix%2Fmetal-shared-memory-v30#68544c99579524dd46cc73eac03b49f8f680b768"
+version = "31.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "97ba5a341557bbb85a670e1f710ea500d069013d4add5b23eea7548a3755e2db"
 dependencies = [
  "android_system_properties",
  "arrayvec",
  "ash",
- "bit-set 0.10.0",
+ "bit-set 0.11.1",
  "bitflags 2.13.2",
  "block2 0.6.2",
  "bytemuck",
@@ -8672,16 +8638,13 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "objc2-metal 0.3.2",
  "objc2-quartz-core 0.3.2",
- "once_cell",
  "ordered-float",
- "parking_lot",
- "portable-atomic",
- "portable-atomic-util",
  "profiling",
  "range-alloc",
  "raw-window-handle",
  "raw-window-metal",
  "renderdoc-sys",
+ "scopeguard",
  "smallvec",
  "static_assertions",
  "thiserror 2.0.21",
@@ -8689,6 +8652,7 @@ dependencies = [
  "wayland-sys",
  "web-sys",
  "wgpu-naga-bridge",
+ "wgpu-sync",
  "wgpu-types",
  "windows",
  "windows-core",
@@ -8697,33 +8661,44 @@ dependencies = [
 
 [[package]]
 name = "wgpu-naga-bridge"
-version = "30.0.2"
-source = "git+https://github.com/water-rs/wgpu?branch=fix%2Fmetal-shared-memory-v30#68544c99579524dd46cc73eac03b49f8f680b768"
+version = "31.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c4f06350741a4f03d1e075819766f5424b5fd5dafa7b3d150db2d1bda3901229"
 dependencies = [
  "naga",
  "wgpu-types",
 ]
 
 [[package]]
+name = "wgpu-sync"
+version = "31.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3d69b34b28350a5c6690d7023ebf72be32c9d1abed381045a0b6bdc067f20ba8"
+dependencies = [
+ "cfg-if",
+ "lock_api",
+ "once_cell",
+ "parking_lot",
+ "portable-atomic",
+ "portable-atomic-util",
+]
+
+[[package]]
 name = "wgpu-types"
-version = "30.0.2"
-source = "git+https://github.com/water-rs/wgpu?branch=fix%2Fmetal-shared-memory-v30#68544c99579524dd46cc73eac03b49f8f680b768"
+version = "31.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0862eb6089dfbf04cf0a669346e700bd80299dba6c523c648b0d3fa57b155878"
 dependencies = [
  "bitflags 2.13.2",
  "bytemuck",
  "js-sys",
  "log",
+ "macro_rules_attribute",
  "naga-types",
  "raw-window-handle",
  "static_assertions",
  "web-sys",
 ]
-
-[[package]]
-name = "widestring"
-version = "1.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72069c3113ab32ab29e5584db3c6ec55d416895e60715417b5b883a357c3e471"
 
 [[package]]
 name = "winapi"
@@ -9363,54 +9338,68 @@ dependencies = [
 ]
 
 [[package]]
-name = "zenwave"
-version = "0.12.0"
+name = "zenpath"
+version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2caf0440d2e45b764b01bd81db255e2ef36d63e4ac467cf1d8ffce36b7626e6f"
+checksum = "9a50febd5e2a910d68cbc96ab1ae83b877b9f6392a8058ec6dcb6e50da29eb09"
 dependencies = [
- "anyhow",
+ "block2 0.6.2",
+ "bytes",
+ "compio-buf",
+ "event-listener",
+ "futures-channel",
+ "futures-io",
+ "jni 0.22.4",
+ "jni-min-helper",
+ "libc",
+ "ndk-context",
+ "socket2",
+ "thiserror 2.0.21",
+ "tracing",
+]
+
+[[package]]
+name = "zenwave"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "788d523e7110062d6f4933d0bb1e7736eb88ac48b34d568d7d42d31b35b4ccba"
+dependencies = [
+ "async-channel",
  "async-fs",
  "async-io",
  "async-lock",
  "async-net",
- "async-trait",
  "async-tungstenite",
  "base64",
+ "bytes",
  "cfg_aliases",
  "cookie_store",
- "dirs",
  "dns-lookup",
+ "embedded-io-async",
  "executor-core",
  "futures-channel",
  "futures-io",
  "futures-rustls",
  "futures-util",
  "gloo-timers",
- "hickory-proto",
- "hickory-resolver",
  "http",
  "http-body-util",
  "http-kit",
+ "http-kit-h1",
  "http-kit-io",
  "httpdate",
  "hyper",
  "hyper-util",
- "jni 0.22.4",
- "jni-min-helper",
  "js-sys",
  "libc",
  "native-tls",
- "ndk-context",
  "once_cell",
  "rustls",
  "rustls-pki-types",
  "rustls-platform-verifier",
  "serde",
  "serde_json",
- "socket2",
  "thiserror 2.0.21",
- "time",
- "tower-service",
  "tracing",
  "url",
  "wasm-bindgen",
@@ -9418,6 +9407,8 @@ dependencies = [
  "wasm-streams",
  "web-sys",
  "webpki-root-certs",
+ "webpki-roots",
+ "zenpath",
 ]
 
 [[package]]
@@ -9604,33 +9595,3 @@ dependencies = [
  "syn 3.0.10",
  "winnow",
 ]
-
-[[patch.unused]]
-name = "waterkit-location"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
-
-[[patch.unused]]
-name = "waterkit-permission"
-version = "0.3.0"
-source = "git+https://github.com/water-rs/waterkit?branch=main#e1e10b66dcc7db1690f77dc52997aa87f6b954b6"
-
-[[patch.unused]]
-name = "waterui-dylib"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
-
-[[patch.unused]]
-name = "waterui-inspector-protocol"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
-
-[[patch.unused]]
-name = "waterui-map"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
-
-[[patch.unused]]
-name = "waterui-webview"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#cbe93aefb23dc45f20648f9305f0c7591f6677a8"
