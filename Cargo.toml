@@ -1,6 +1,6 @@
 [package]
 name = "waterui-video-gpu"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2024"
 rust-version = "1.100"
 authors = ["Lexo Liu <me@lexo.cool>"]
@@ -31,20 +31,17 @@ multiple_crate_versions = "allow"
 [dependencies]
 async-channel = "2.5"
 futures-timer = "3"
-# Requirement strings stay satisfied by the pinned sources: the requirements
-# match the manifest versions the patched sources declare; a git patch cannot
-# satisfy a requirement its manifest does not carry.
-waterui-video = { version = ">=0.5.1, <0.7" }
-waterui-accessibility = { version = ">=0.5.1, <0.7", git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-animation = { version = ">=0.5.1, <0.7", git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-interaction = { version = ">=0.5.1, <0.7", git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-core = { version = ">=0.5.1, <0.7" }
-waterui-capture = { version = ">=0.5.1, <0.7", default-features = false }
-waterui-layout = { version = ">=0.5.1, <0.7" }
-waterui-controls = { version = ">=0.5.1, <0.7" }
-waterui-graphics = { version = ">=0.5.1, <0.7", features = ["gpu"] }
+waterui-video = "0.6.0"
+waterui-accessibility = "0.6.0"
+waterui-animation = "0.6.0"
+waterui-interaction = "0.6.0"
+waterui-core = "0.6.0"
+waterui-capture = { version = "0.6.0", default-features = false }
+waterui-layout = "0.6.0"
+waterui-controls = "0.6.0"
+waterui-graphics = { version = "0.6.0", features = ["gpu"] }
 shaderloom = { version = "0.4.0", default-features = false, features = ["runtime"] }
-waterui-text = { version = ">=0.5.1, <0.7" }
+waterui-text = "0.6.0"
 waterkit-video = { version = "0.4.0", features = ["streaming"] }
 waterkit-codec = { version = "0.4.0", default-features = false, features = ["gpu", "software-decode"] }
 waterkit-audio = { version = "0.4.0", features = ["streaming"] }
@@ -74,74 +71,60 @@ uuid = { version = "1.26.0", features = ["js"] }
 [dev-dependencies]
 half = "2.4"
 pollster = "1.0"
-waterui = { version = ">=0.5.2, <0.7", features = ["video-gpu"] }
+waterui = { git = "https://github.com/water-rs/waterui", branch = "main", features = ["video-gpu"] }
 # Hydrolysis draws `Video` through this crate under `video-gpu`; the patch
 # table below resolves it to this checkout.
-waterui-testing = { version = ">=0.5.1, <0.7", default-features = false, features = ["harness", "gpu", "flip", "video-gpu"] }
-waterui-graphics = { version = ">=0.5.0, <0.7", features = ["image-decode"] }
+waterui-testing = { git = "https://github.com/water-rs/waterui", branch = "main", default-features = false, features = ["harness", "gpu", "flip", "video-gpu"] }
+waterui-graphics = { version = "0.6.0", features = ["image-decode"] }
 
 [package.metadata.cargo-machete]
 ignored = ["shaderloom"]
 
-# Third-party forks the framework itself patches; a registry dependency does
-# not carry its own patch table, so they are repeated here so this graph
-# resolves the same sources as water-rs/waterui's `main`; `Cargo.lock`
-# records the exact commit. Every `waterui-*` crate this crate reaches,
-# directly or transitively, is the same monorepo commit, and the Cherenkov
-# engine family, the filtrate crates and hydrolysis live in that repository —
-# under `graphics/` and `backends/hydrolysis` — so their requirements resolve
-# there too (water-rs/waterui#1449).
 [patch.crates-io]
 waterui-video-gpu = { path = "." }
-
-# The Cherenkov engine family lives in water-rs/waterui under `graphics/`:
-# the engine and its GPU backend, the `cherenkov-record` vocabulary
-# `waterui_graphics::draw` re-exports, the shader composer and the filtrate
-# filter crates all resolve to the same monorepo commit.
-cherenkov = { git = "https://github.com/water-rs/waterui", branch = "main" }
-cherenkov-gpu = { git = "https://github.com/water-rs/waterui", branch = "main" }
-cherenkov-record = { git = "https://github.com/water-rs/waterui", branch = "main" }
-cherenkov-shader = { git = "https://github.com/water-rs/waterui", branch = "main" }
-filtrate = { git = "https://github.com/water-rs/waterui", branch = "main" }
-filtrate-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
-filtrate-derive = { git = "https://github.com/water-rs/waterui", branch = "main" }
-
-# Migrated framework crates on water-rs/waterui's `main`; one source
-# serves every monorepo crate so the graph holds one copy of each.
-waterui = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-accessibility = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-assets = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-assets-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-assets-macros = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-assets-planner = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-backend-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-capture = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-controls = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-form = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-graphics = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-icon = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-interaction = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-internal = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-layout = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-locale = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-macros = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-media = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-navigation = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-preview-protocol = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-resources = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-shape = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-testing = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-text = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-url = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-video = { git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-watcher-set = { git = "https://github.com/water-rs/waterui", branch = "main" }
-
-# Split components on the sources the framework's own patch table names —
-# each records through `waterui_graphics::draw` against this contract.
 waterui-image = { git = "https://github.com/water-rs/image", branch = "main" }
 waterui-svg = { git = "https://github.com/water-rs/svg", branch = "main" }
 
-# `hydrolysis` lives in the monorepo at `backends/hydrolysis`.
-hydrolysis = { git = "https://github.com/water-rs/waterui", branch = "main" }
-hydrolysis-style = { git = "https://github.com/water-rs/waterui", branch = "main" }
+[patch."https://github.com/water-rs/waterui"]
+cherenkov = "0.1.0"
+cherenkov-gpu = "0.1.0"
+cherenkov-record = "0.1.0"
+cherenkov-shader = "0.2.0"
+cherenkov-simd = "0.1.0"
+cherenkov-stroke = "0.2.0"
+cocoa-ui = "0.1.0"
+filtrate = "0.3.0"
+filtrate-core = "0.3.0"
+filtrate-derive = "0.2.0"
+hydrolysis-style = "0.6.0"
+apple-availability = "0.6.0"
+waterui-accessibility = "0.6.0"
+waterui-animation = "0.6.0"
+waterui-apple-menu = "0.6.0"
+waterui-assets-core = "0.6.0"
+waterui-assets-macros = "0.6.0"
+waterui-assets-planner = "0.6.0"
+waterui-capture = "0.6.0"
+waterui-color = "0.6.0"
+waterui-contract = "0.6.0"
+waterui-controls = "0.6.0"
+waterui-core = "0.6.0"
+waterui-easing = "0.6.0"
+waterui-form = "0.6.0"
+waterui-frame-rate = "0.6.0"
+waterui-graphics = "0.6.0"
+waterui-interaction = "0.6.0"
+waterui-layout = "0.6.0"
+waterui-locale = "0.6.0"
+waterui-locale-parser = "0.6.0"
+waterui-macros = "0.6.0"
+waterui-meta = "0.6.0"
+waterui-navigation = "0.6.0"
+waterui-resources = "0.6.0"
+waterui-shape = "0.6.0"
+waterui-signal = "0.6.0"
+waterui-structural-transition = "0.6.0"
+waterui-text = "0.6.0"
+waterui-url = "0.6.0"
+waterui-video = "0.6.0"
+waterui-watcher-set = "0.6.0"
